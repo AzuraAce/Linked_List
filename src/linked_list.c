@@ -3,9 +3,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct Node* create_node(struct Node* head, size_t size)
+struct Node *node_alloc(struct Node *head, size_t size)
 {
-  struct Node* new_node;
+  struct Node *new_node;
 
   if (head != NULL) {
     new_node = head->next;
@@ -27,9 +27,9 @@ struct Node* create_node(struct Node* head, size_t size)
   return new_node;
 }
 
-void free_nodes(struct Node* head)
+void node_free(struct Node* head)
 {
-  struct Node* tmp;
+  struct Node *tmp;
   while (head != NULL) {
     tmp = head;
     head = head->next;
